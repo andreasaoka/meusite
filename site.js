@@ -198,6 +198,41 @@
         });
     })();
 
+    // Átomo do cartão Ciência: cada órbita é um círculo visto em 3D. Ao inclinar, o anel abre e
+    // fecha (rx); o conjunto gira devagar e o elétron é calculado sobre o próprio anel, então
+    // nunca sai dele. Só anda enquanto está na tela; com "menos movimento" fica parado.
+    var atomo = document.querySelector('.atomo');
+    if (atomo && !reduz && 'IntersectionObserver' in window) {
+        var RY = 523.5, GRAU = Math.PI / 180;
+        // ângulo do anel, posição inicial do elétron, segundos por volta, ritmo da inclinação
+        var orbitas = [[0, 158, 6, 0.62], [60, -38.6, 7.5, 0.47], [-60, -30, 9, 0.54]].map(function (o, i) {
+            var g = atomo.querySelectorAll('.orbita')[i];
+            return { g: g, anel: g.querySelector('ellipse'), eletron: g.querySelector('circle'), ang: o[0], ini: o[1] * GRAU, volta: o[2], ritmo: o[3] };
+        });
+        var tAtomo = 0, antesAtomo = 0, pedido = 0;
+        var giraAtomo = function (agora) {
+            tAtomo += antesAtomo ? Math.min((agora - antesAtomo) / 1000, 0.05) : 0;
+            antesAtomo = agora;
+            orbitas.forEach(function (o, i) {
+                var rx = 205 + 75 * Math.sin(tAtomo * o.ritmo - 0.2);                        // anel abre e fecha
+                var ang = o.ang + tAtomo * 9 + 9 * Math.sin(tAtomo * (0.4 + i * 0.07));      // conjunto gira (40 s por volta)
+                var th = o.ini + tAtomo * Math.PI * 2 / o.volta;
+                var fundo = Math.sqrt(1 - (rx / RY) * (rx / RY)) * Math.sin(th);             // perto (+) ou longe (-)
+                o.g.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' 540 540)');
+                o.anel.setAttribute('rx', rx.toFixed(1));
+                o.eletron.setAttribute('cx', (540 + rx * Math.sin(th)).toFixed(1));
+                o.eletron.setAttribute('cy', (540 - RY * Math.cos(th)).toFixed(1));
+                o.eletron.setAttribute('r', (54 + 9 * fundo).toFixed(1));
+            });
+            pedido = requestAnimationFrame(giraAtomo);
+        };
+        new IntersectionObserver(function (es) {
+            cancelAnimationFrame(pedido);
+            antesAtomo = 0;
+            if (es[es.length - 1].isIntersecting) pedido = requestAnimationFrame(giraAtomo);
+        }).observe(atomo);
+    }
+
     // Se o GSAP não carregou, mostra tudo sem animar
     if (!window.gsap || !window.ScrollTrigger) {
         doc.classList.remove('js');

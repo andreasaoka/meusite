@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=5">
+    <link rel="stylesheet" href="site.css?v=6">
 </head>
 
 <body>
@@ -137,7 +137,22 @@
                         <p class="cartao__destaque">"Ipsa scientia potestas est" 🔍</p>
                         <a href="https://wa.me/5511999478135" class="link-seta" target="_blank" rel="noopener">Saiba Mais!</a>
                     </div>
-                    <img class="cartao__icone" src="img/ciencia.png" alt="" loading="lazy">
+                    <!-- Mesmo desenho de img/ciencia.png, em SVG: o site.js move os anéis e os elétrons -->
+                    <svg class="cartao__icone atomo" viewBox="0 0 1080 1080" aria-hidden="true">
+                        <g class="orbita" transform="rotate(0 540 540)">
+                            <ellipse cx="540" cy="540" rx="190" ry="523.5"/>
+                            <circle cx="611.2" cy="1025.4" r="54"/>
+                        </g>
+                        <g class="orbita" transform="rotate(60 540 540)">
+                            <ellipse cx="540" cy="540" rx="190" ry="523.5"/>
+                            <circle cx="421.5" cy="130.9" r="54"/>
+                        </g>
+                        <g class="orbita" transform="rotate(-60 540 540)">
+                            <ellipse cx="540" cy="540" rx="190" ry="523.5"/>
+                            <circle cx="445.0" cy="86.6" r="54"/>
+                        </g>
+                        <circle cx="540" cy="540" r="99.5"/>
+                    </svg>
                 </article>
                 <article class="cartao">
                     <span class="cartao__num">03</span>
@@ -340,7 +355,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script src="site.js?v=3"></script>
+    <script src="site.js?v=6"></script>
 </body>
 
 </html>

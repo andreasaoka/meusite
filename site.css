@@ -1020,6 +1020,21 @@ section {
     opacity: 0.9;
 }
 
+/* Átomo: já é desenhado em branco, então dispensa a inversão usada nas imagens */
+.atomo {
+    display: block;
+    overflow: visible;
+    filter: none;
+    mix-blend-mode: normal;
+    fill: #fff;
+}
+
+.atomo ellipse {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 33;
+}
+
 /* A transição só entra depois da animação de chegada (classe posta pelo JS).
    Antes, as duas brigavam e o ícone ficava preso 40px abaixo, sobre o título. */
 @media (hover: hover) {
