@@ -1,98 +1,64 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andre Asaoka • Links</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="icon" href="logo_transparent_bg.png" type="image/png">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Rajdhani', sans-serif;
-            background-color: #545454;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        header {
-            width: 100%;
-            text-align: center;
-        }
-
-        header img {
-            width: 100%;
-            max-width: 400px;
-        }
-
-        main {
-            width: 100%;
-            max-width: 400px;
-            background-image: url('background.jpg');
-            background-size: cover;
-            background-position: center;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .links a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 15px;
-            border: 2px solid #333;
-            border-radius: 5px;
-            text-align: center;
-            background-color: #333;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .links a:hover {
-            background-color: #fff;
-            color: #333;
-        }
-
-        footer {
-            background-color: #333;
-            color: #fff;
-            width: 100%;
-            text-align: center;
-            padding: 1rem 0;
-            margin-top: auto;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>André Asaoka · Nutricionista</title>
+  <meta name="description" content="Nutricionista, mestre pela Faculdade de Medicina da USP, especialista em nutrição esportiva. Agende seu horário.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="André Asaoka · Nutricionista">
+  <meta property="og:description" content="Agende seu horário, conheça o atendimento em Moema e a Nutrition Alliance.">
+  <meta property="og:image" content="https://andreasaoka.com.br/links/img/perfil.jpg">
+  <link rel="icon" href="img/icone.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icone.png">
+  <link rel="preload" href="fontes/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="links.css?v=1">
 </head>
 <body>
-    <header>
-        <img src="headerlink.png" alt="Andre Asaoka">
+  <!-- Abertura: o "A" no escuro e as linhas de tinta se abrindo. Sai sozinha (e por CSS, mesmo sem JavaScript). -->
+  <div class="capa" id="capa" aria-hidden="true"><img src="img/a-branco.png" alt=""></div>
+  <canvas id="tinta" aria-hidden="true"></canvas>
+
+  <main class="pagina">
+    <header class="perfil">
+      <div class="foto"><img src="img/perfil.jpg" width="320" height="320" alt="André Asaoka"></div>
+      <h1>André Asaoka</h1>
+      <p class="titulo">Nutricionista · Mestre pela USP</p>
+      <p class="sub">Nutrição esportiva e clínica · São Paulo</p>
     </header>
-    <main>
-        <div class="links">
-            <a href="https://andreasaoka.github.io/meusite/" target="_blank">Quem sou eu</a>
-            <a href="https://wa.me/5511999478135" target="_blank">Agende sua consulta ✨</a>
-            <a href="https://example.com/estudos" target="_blank">Estudos</a>
-        </div>
-    </main>
-    <footer>
-        <p>&copy; 2024 Andre Asaoka. Todos os direitos reservados.</p>
-    </footer>
+
+    <nav class="links" aria-label="Links">
+      <a class="botao primario" href="https://wa.me/5511999478135?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20saber%20mais%20sobre%20os%20planos%20de%20atendimento." target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg></span>
+        <span class="txt"><strong>Agende seu horário</strong><small>Fale comigo no WhatsApp</small></span>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+
+      <a class="botao" href="https://www.doctoralia.com.br/andre-asaoka/nutricionista/sao-paulo" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <span class="txt"><strong>Atendimento presencial em Moema</strong><small>Horários e avaliações no Doctoralia</small></span>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+
+      <a class="botao" href="https://andreasaoka.com.br" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg></span>
+        <span class="txt"><strong>Site da Aliança</strong><small>Nutrition Alliance · ciência, equidade e método</small></span>
+        <span class="seta" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <div class="redes">
+      <a href="https://instagram.com/andreasaoka" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/andreasaoka" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.9v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>
+      </a>
+    </div>
+
+    <footer class="rodape">AA <i>nutrition alliance</i></footer>
+  </main>
+
+  <script src="links.js?v=1"></script>
 </body>
 </html>
-
