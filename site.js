@@ -63,10 +63,144 @@
         }
     }
 
+    // Faixa CIÊNCIA ✦ EQUIDADE…: repete o grupo até cobrir a tela, em duas metades iguais.
+    // A animação anda exatamente uma metade, então a volta não tem emenda nem espaço vazio.
+    var fita = document.querySelector('.faixa__trilho');
+    if (fita) {
+        var grupo = fita.querySelector('.faixa__grupo');
+        var montaFita = function () {
+            var w = grupo.getBoundingClientRect().width;
+            if (!w) return;
+            var porMetade = Math.ceil(window.innerWidth / w) + 1;
+            while (fita.children.length < porMetade * 2) fita.appendChild(grupo.cloneNode(true));
+            if (fita.children.length % 2) fita.appendChild(grupo.cloneNode(true));
+            fita.style.setProperty('--faixa-t', (fita.children.length / 2 * w / 55).toFixed(1) + 's'); // ~55 px/s
+        };
+        montaFita();
+        window.addEventListener('resize', montaFita);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(montaFita);
+    }
+
+    // Avaliações: andam sozinhas, param com o mouse em cima e podem ser arrastadas sem fim
+    (function () {
+        var caixa = document.getElementById('avaliacoes');
+        if (!caixa) return;
+        var trilho = caixa.querySelector('.avaliacoes__trilho');
+        var originais = Array.from(trilho.children);
+        var setas = document.querySelectorAll('[data-aval]');
+        function passo() { return originais[1].offsetLeft - originais[0].offsetLeft; }
+
+        if (reduz) {
+            setas.forEach(function (b) {
+                b.addEventListener('click', function () { caixa.scrollLeft += passo() * +b.getAttribute('data-aval'); });
+            });
+            return;
+        }
+
+        function copia() {
+            originais.forEach(function (li) {
+                var c = li.cloneNode(true);
+                c.setAttribute('aria-hidden', 'true');
+                trilho.appendChild(c);
+            });
+        }
+        caixa.classList.add('solta');
+        copia();
+
+        var BASE = -38; // px por segundo
+        var x = 0, vel = BASE, resto = 0, volta = 1;
+        var naTela = false, sobre = false, foco = false, puxando = false, arrastou = false;
+        var px = 0, pt = 0, x0 = 0, antes = 0;
+
+        function mede() {
+            volta = trilho.children[originais.length].offsetLeft - originais[0].offsetLeft;
+            while (trilho.offsetWidth < volta + caixa.clientWidth + passo()) copia();
+        }
+        mede();
+        window.addEventListener('resize', mede);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede);
+
+        function quadro(t) {
+            if (!naTela) { antes = 0; return; }
+            var dt = antes ? Math.min((t - antes) / 1000, 0.05) : 0;
+            antes = t;
+            if (!puxando) {
+                // depois de soltar, o impulso vai sumindo até a velocidade normal (ou zero, se pausado)
+                var alvo = sobre || foco ? 0 : BASE;
+                vel += (alvo - vel) * Math.min(1, dt * 3.2);
+                x += vel * dt;
+                if (resto) {
+                    var d = resto * Math.min(1, dt * 7);
+                    if (Math.abs(resto) < 0.5) d = resto;
+                    x += d;
+                    resto -= d;
+                }
+            }
+            x = x % volta;
+            if (x > 0) x -= volta;
+            trilho.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+            requestAnimationFrame(quadro);
+        }
+        function liga(v) {
+            if (v === naTela) return;
+            naTela = v;
+            if (v) requestAnimationFrame(quadro);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (es) { liga(es[es.length - 1].isIntersecting); }, { rootMargin: '100px' }).observe(caixa);
+        } else liga(true);
+
+        caixa.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') sobre = true; });
+        caixa.addEventListener('pointerleave', function () { sobre = false; });
+        caixa.addEventListener('focus', function () { foco = caixa.matches(':focus-visible'); });
+        caixa.addEventListener('blur', function () { foco = false; });
+
+        caixa.addEventListener('pointerdown', function (e) {
+            if (e.button) return;
+            puxando = true;
+            arrastou = false;
+            resto = 0;
+            vel = 0;
+            px = x0 = e.clientX;
+            pt = e.timeStamp;
+        });
+        caixa.addEventListener('pointermove', function (e) {
+            if (!puxando) return;
+            if (!arrastou) {
+                if (Math.abs(e.clientX - x0) < 5) return;
+                arrastou = true;
+                caixa.setPointerCapture(e.pointerId);
+                caixa.classList.add('arrastando');
+            }
+            var dx = e.clientX - px, dt = Math.max(e.timeStamp - pt, 1) / 1000;
+            x += dx;
+            vel = vel * 0.6 + (dx / dt) * 0.4;
+            px = e.clientX;
+            pt = e.timeStamp;
+        });
+        function solta(e) {
+            if (!puxando) return;
+            puxando = false;
+            if (e.timeStamp - pt > 90) vel = 0; // parou antes de soltar
+            vel = Math.max(-2600, Math.min(2600, vel));
+            caixa.classList.remove('arrastando');
+        }
+        window.addEventListener('pointerup', solta);
+        window.addEventListener('pointercancel', solta);
+
+        function anda(n) { vel = 0; resto -= n * passo(); }
+        setas.forEach(function (b) {
+            b.addEventListener('click', function () { anda(+b.getAttribute('data-aval')); });
+        });
+        caixa.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { anda(1); e.preventDefault(); }
+            if (e.key === 'ArrowLeft') { anda(-1); e.preventDefault(); }
+        });
+    })();
+
     // Se o GSAP não carregou, mostra tudo sem animar
     if (!window.gsap || !window.ScrollTrigger) {
         doc.classList.remove('js');
-        document.querySelectorAll('.faixa__trilho,.avaliacoes__trilho').forEach(function () {});
         return;
     }
 
@@ -213,8 +347,8 @@
             clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power4.inOut',
             scrollTrigger: { trigger: fig, start: 'top 85%', once: true }
         });
-        gsap.fromTo(img, { yPercent: 0, scale: 1.12 }, {
-            yPercent: -14, scale: 1, ease: 'none',
+        gsap.fromTo(img, { scale: 1.12 }, {
+            scale: 1, ease: 'none', // zoom preso no topo (transform-origin no CSS): a cabeça nunca sai do quadro
             scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true }
         });
     });
@@ -264,8 +398,11 @@
     var cartoes = gsap.utils.toArray('.cartao');
     cartoes.forEach(function (c, i) {
         c.style.setProperty('--i', i);
-        gsap.from(c.querySelectorAll('.cartao__num, .cartao__corpo > *, .cartao__icone'), {
-            opacity: 0, y: 40, duration: 0.9, ease: 'power3.out', stagger: 0.08,
+        // fromTo + clearProps: o destino é explícito e nada fica preso fora do lugar
+        gsap.fromTo(c.querySelectorAll('.cartao__num, .cartao__corpo > *, .cartao__icone'), { opacity: 0, y: 40 }, {
+            opacity: function (n, el) { return el.classList.contains('cartao__icone') ? 0.9 : 1; },
+            y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, clearProps: 'all',
+            onComplete: function () { c.classList.add('chegou'); },
             scrollTrigger: { trigger: c, start: 'top 82%', once: true }
         });
     });
@@ -288,22 +425,94 @@
             scrollTrigger: { trigger: n, start: 'top 90%', once: true } });
     });
 
-    /* ======== Avaliações: faixa contínua ======== */
-    var trilho = document.querySelector('.avaliacoes__trilho');
-    if (trilho) {
-        Array.from(trilho.children).forEach(function (img) {
-            var c = img.cloneNode(true);
-            c.setAttribute('aria-hidden', 'true');
-            c.querySelector('img').alt = '';
-            trilho.appendChild(c);
-        });
-    }
-
     /* ======== Aliança: fundo com parallax ======== */
     gsap.fromTo('.alianca__fundo', { yPercent: -8 }, {
         yPercent: 8, ease: 'none',
         scrollTrigger: { trigger: '.alianca', start: 'top bottom', end: 'bottom top', scrub: true }
     });
+
+    /* ======== Contato: "digitando…" e a frase chega letra por letra ======== */
+    var conversa = document.querySelector('[data-conversa]');
+    if (conversa) {
+        var letras = divide(conversa, 'chars');
+        var pontos = document.querySelectorAll('.contato__digitando i');
+        var interroga = letras[letras.length - 1];
+        interroga.classList.add('interroga');
+
+        var fala = gsap.timeline({
+            // recomeça sempre que a pessoa sobe e volta
+            scrollTrigger: { trigger: '.contato__fala', start: 'top 80%', toggleActions: 'play none none reset' }
+        });
+        fala.fromTo(pontos, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(3)', stagger: 0.1 }, 0)
+            .to(pontos, { y: -16, duration: 0.24, ease: 'sine.inOut', stagger: { each: 0.12, repeat: 3, yoyo: true } }, 0.4)
+            .to(pontos, { opacity: 0, scale: 0.2, duration: 0.25, ease: 'power2.in' }, 1.55)
+            .fromTo(letras,
+                { opacity: 0, y: 70, scale: 0.3, rotation: function (i) { return i % 2 ? 18 : -18; } },
+                { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(2.2)', stagger: 0.045 }, 1.65)
+            .to(interroga, { rotation: 16, duration: 0.16, ease: 'sine.inOut', repeat: 5, yoyo: true }, '>-0.1');
+    }
+
+    /* ======== Contato: ondas irregulares ao fundo (a forma principal da marca) ======== */
+    var tela = document.querySelector('.contato__ondas');
+    var ctx = tela && tela.getContext && tela.getContext('2d');
+    if (ctx && 'IntersectionObserver' in window) {
+        // [cor rgb, opacidade, altura da crista (0 a 1), amplitude, comprimento, velocidade, fase]
+        var ondas = [
+            ['57,53,54', 0.55, 0.50, 0.075, 1.15, 0.22, 0.0],
+            ['23,94,121', 0.42, 0.60, 0.085, 0.90, -0.28, 1.7],
+            ['17,129,170', 0.34, 0.70, 0.070, 1.35, 0.34, 3.1],
+            ['220,198,90', 0.16, 0.79, 0.060, 1.05, -0.40, 4.4],
+            ['10,10,10', 0.80, 0.88, 0.050, 1.50, 0.46, 5.6]
+        ];
+        var L = 0, A = 0, tOnda = 0, tAntes = 0, agita = 0, visivel = false;
+        var ajusta = function () {
+            var r = Math.min(window.devicePixelRatio || 1, 1.5);
+            L = tela.clientWidth;
+            A = tela.clientHeight;
+            tela.width = Math.round(L * r);
+            tela.height = Math.round(A * r);
+            ctx.setTransform(r, 0, 0, r, 0, 0);
+        };
+        var desenha = function (agora) {
+            if (!visivel) { tAntes = 0; return; }
+            var dt = tAntes ? Math.min((agora - tAntes) / 1000, 0.05) : 0;
+            tAntes = agora;
+            // quanto mais rápido a pessoa rola, mais o "mar" se agita
+            var v = lenis ? Math.min(Math.abs(lenis.velocity || 0) / 40, 1) : 0;
+            agita += (v - agita) * Math.min(1, dt * 4);
+            tOnda += dt * (1 + agita * 2.2);
+            ctx.clearRect(0, 0, L, A);
+            var base = Math.max(L, 700);
+            ondas.forEach(function (o, n) {
+                var amp = A * o[3] * (1 + agita * 0.7), k = Math.PI * 2 * o[4] / base, f = o[6], s = tOnda * o[5];
+                var y0 = A * o[2];
+                ctx.beginPath();
+                for (var px = -10; px <= L + 20; px += 10) {
+                    var y = y0 + amp * (Math.sin(px * k + s + f) * 0.6 + Math.sin(px * k * 2.3 - s * 1.4 + f * 2) * 0.28 + Math.sin(px * k * 0.47 + s * 0.7 + f * 3) * 0.5);
+                    if (px < 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+                }
+                ctx.strokeStyle = 'rgba(' + o[0] + ',' + Math.min(1, o[1] + 0.25) + ')';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.lineTo(L + 20, A + 5);
+                ctx.lineTo(-10, A + 5);
+                ctx.closePath();
+                var g = ctx.createLinearGradient(0, y0 - amp, 0, A);
+                g.addColorStop(0, 'rgba(' + o[0] + ',' + o[1] + ')');
+                g.addColorStop(1, 'rgba(' + o[0] + ',' + (n === ondas.length - 1 ? 1 : o[1] * 0.25) + ')');
+                ctx.fillStyle = g;
+                ctx.fill();
+            });
+            requestAnimationFrame(desenha);
+        };
+        ajusta();
+        window.addEventListener('resize', ajusta);
+        if (window.ResizeObserver) new ResizeObserver(ajusta).observe(tela);
+        new IntersectionObserver(function (es) {
+            var v = es[es.length - 1].isIntersecting;
+            if (v && !visivel) { visivel = true; requestAnimationFrame(desenha); } else visivel = v;
+        }).observe(tela);
+    }
 
     /* ======== Botões magnéticos + cursor (só com mouse) ======== */
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=3">
 </head>
 
 <body>
@@ -68,7 +68,7 @@
         <!-- ============ FAIXA ============ -->
         <div class="faixa" aria-hidden="true">
             <div class="faixa__trilho">
-                <span>CIÊNCIA</span><b>✦</b><span>EQUIDADE</span><b>✦</b><span>MÉTRICAS</span><b>✦</b><span>PERFORMANCE</span><b>✦</b>
+                <div class="faixa__grupo"><span>CIÊNCIA</span><b>✦</b><span>EQUIDADE</span><b>✦</b><span>MÉTRICAS</span><b>✦</b><span>PERFORMANCE</span><b>✦</b></div>
             </div>
         </div>
 
@@ -191,13 +191,74 @@
                 <p class="eyebrow" data-reveal>04 — Resultados</p>
                 <h2 class="titulo" data-split="words">Avaliações</h2>
             </div>
-            <div class="avaliacoes" data-marquee>
-                <div class="avaliacoes__trilho">
-                    <figure><img src="img/1.png" alt="Avaliação de paciente 1" loading="lazy"></figure>
-                    <figure><img src="img/2.png" alt="Avaliação de paciente 2" loading="lazy"></figure>
-                    <figure><img src="img/3.png" alt="Avaliação de paciente 3" loading="lazy"></figure>
-                    <figure><img src="img/4.png" alt="Avaliação de paciente 4" loading="lazy"></figure>
+            <div class="avaliacoes" id="avaliacoes" role="group" aria-label="Avaliações de pacientes, arraste para o lado" tabindex="0">
+                <ul class="avaliacoes__trilho">
+                    <li class="aval aval--doctoralia">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">Puxa, é mais que um nutri! Me senti muito acolhida. Parece que ele realmente se importa com a gente. Muito grata!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">L</span><span><strong>Livia Firmino</strong><small>Avaliação no Doctoralia</small></span></p>
+                    </li>
+                    <li class="aval aval--google">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">Me consulto com o Andre desde janeiro de 2026. Procurei o Andre para meu “projeto noiva”. Após o casamento, buscamos manter os bons hábitos e logo decidi fazer uma meia maratona. O André passou então a me orientar para essa preparação. (…) Tudo isso para dizer que o André é um profissional completo, atencioso e detalhista, que fideliza seus pacientes! Recomendo muito!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">L</span><span><strong>Luisa Mesquita</strong><small>Avaliação no Google</small></span></p>
+                    </li>
+                    <li class="aval aval--doctoralia">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">O André é extremamente atencioso, calmo e técnico. (…) A consulta durou até mais tempo do que eu esperava, principalmente porque ele fez uma série de avaliações iniciais (…) além de buscar entender em profundidade meu histórico, minha rotina e meus objetivos.</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">J</span><span><strong>Johnny</strong><small>Avaliação no Doctoralia</small></span></p>
+                    </li>
+                    <li class="aval aval--google">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">(…) O que mais me impressionou foi a sua didática impecável; ele não apenas entrega o plano, mas explica detalhadamente a razão de cada conduta adotada, o que traz muito mais segurança para o paciente. (…) Recomendo muito!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">V</span><span><strong>Vivian Dias</strong><small>Avaliação no Google</small></span></p>
+                    </li>
+                    <li class="aval aval--doctoralia">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">Estou gostando muito do acompanhamento! Um profissional que realmente escuta, entende a rotina e busca encontrar soluções que sejam possíveis de manter no dia a dia. Além do conhecimento técnico, é muito atencioso e deixa a consulta leve e confortável. (…) Recomendo muito!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">J</span><span><strong>João Pedro</strong><small>Avaliação no Doctoralia</small></span></p>
+                    </li>
+                    <li class="aval aval--google">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">(…) desde que comecei o acompanhamento, eu passei a ter muito prazer em comer. E faço todas as minhas refeições 100% feliz! (…) Eu gosto da liberdade de poder escolher e variar o que como em qualquer refeição. E, ainda mais do que isso, eu amo o fato de as refeições serem comida de verdade e fáceis de fazer.</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">J</span><span><strong>Junior Corrêa</strong><small>Avaliação no Google</small></span></p>
+                    </li>
+                    <li class="aval aval--doctoralia">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">(…) ele é o melhor profissional de nutrição com quem me consultei. Super atencioso, explica tudo nos detalhes, tira dúvidas e monta um plano super acessível. Eu super recomendo o trabalho dele a todos!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">N</span><span><strong>Natália</strong><small>Avaliação no Doctoralia</small></span></p>
+                    </li>
+                    <li class="aval aval--google">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">(…) Não foi uma consulta genérica, ele realmente buscou entender minha rotina, meus objetivos e principalmente o meu momento de vida, o que fez toda a diferença na construção do meu plano alimentar. (…) Me senti acolhida, respeitada e muito bem direcionada. Recomendo de olhos fechados.</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">R</span><span><strong>Rafaella Herrera</strong><small>Avaliação no Google</small></span></p>
+                    </li>
+                    <li class="aval aval--doctoralia">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">Excelente profissional! (…) Sempre muito atencioso, disposto a esclarecer dúvidas e ajustar a estratégia de acordo com as necessidades e objetivos. É nítido o cuidado e a seriedade com que conduz o trabalho, buscando sempre o melhor para o paciente. (…) Recomendo de olhos fechados!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">D</span><span><strong>Deivid Luiz</strong><small>Avaliação no Doctoralia</small></span></p>
+                    </li>
+                    <li class="aval aval--google">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">Incrível! Muito bom poder ter um acompanhamento de qualidade, que te ensina sobre alimentação, suplementação e, principalmente, saúde. André é um profissional muito dedicado que vai se atentar muito ao seu perfil (gosta de mais detalhes ou prefere soluções simples) e que faz o processo de adaptação a dietas ser muito tranquilo. Recomendo pra todos!</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">G</span><span><strong>Gabriel Donati</strong><small>Avaliação no Google</small></span></p>
+                    </li>
+                    <li class="aval aval--google">
+                        <span class="aval__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                        <blockquote class="aval__texto">Nutricionista maravilhoso, obtive bastante resultados após o acompanhamento com ele, dietas fáceis, sem restrições absurdas, o melhor de todos</blockquote>
+                        <p class="aval__autor"><span class="aval__inicial" aria-hidden="true">I</span><span><strong>Isabelly Moschini</strong><small>Avaliação no Google</small></span></p>
+                    </li>
+                </ul>
+            </div>
+            <div class="avaliacoes__pe">
+                <div class="avaliacoes__setas">
+                    <button type="button" class="seta" data-aval="-1" aria-label="Avaliação anterior">←</button>
+                    <button type="button" class="seta" data-aval="1" aria-label="Próxima avaliação">→</button>
+                    <span class="avaliacoes__dica" aria-hidden="true">Arraste para o lado</span>
                 </div>
+                <p class="avaliacoes__fontes">São opiniões públicas de pacientes, com trechos resumidos em (…). Leia completas no
+                    <a href="https://g.co/kgs/NLnSibR" target="_blank" rel="noopener">Google</a> e no
+                    <a href="https://www.doctoralia.com.br/andre-asaoka/nutricionista/sao-paulo#profile-reviews" target="_blank" rel="noopener">Doctoralia</a>.</p>
             </div>
         </section>
 
@@ -253,8 +314,12 @@
 
         <!-- ============ CONTATO ============ -->
         <section class="contato" id="contato">
+            <canvas class="contato__ondas" aria-hidden="true"></canvas>
             <p class="eyebrow" data-reveal>Redes sociais / Contato</p>
-            <h2 class="titulo titulo--grande" data-split="words">Vamos conversar?</h2>
+            <div class="contato__fala">
+                <span class="contato__digitando" aria-hidden="true"><i></i><i></i><i></i></span>
+                <h2 class="titulo titulo--grande" data-conversa>Vamos conversar?</h2>
+            </div>
             <img class="contato__logo" src="img/logo.png" alt="Logotipo André Asaoka" data-reveal>
             <div class="redes" data-reveal>
                 <a href="https://instagram.com/andreasaoka" target="_blank" rel="noopener" aria-label="Instagram" data-magnetic><svg viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg></a>
@@ -274,7 +339,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script src="site.js"></script>
+    <script src="site.js?v=3"></script>
 </body>
 
 </html>

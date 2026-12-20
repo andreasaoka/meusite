@@ -126,8 +126,8 @@ section {
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    padding-bottom: 0.12em;
-    margin-bottom: -0.12em;
+    padding-block: 0.16em 0.12em;
+    margin-block: -0.16em -0.12em;
 }
 
 .sp-w > span {
@@ -508,7 +508,8 @@ section {
     font-size: clamp(3.2rem, 11.5vw, 10.5rem);
     letter-spacing: 0.04em;
     color: #fff;
-    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.4);
+    /* drop-shadow no conjunto (e não text-shadow em cada letra): segue o contorno, sem recorte quadrado */
+    filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.7));
 }
 
 .hero__cargo {
@@ -573,18 +574,28 @@ section {
     background: var(--bg);
 }
 
-.faixa__trilho {
+.faixa__trilho,
+.faixa__grupo {
     display: flex;
+    flex: none;
     width: max-content;
-    gap: 36px;
     align-items: center;
+}
+
+.faixa__grupo {
+    gap: 36px;
+    padding-right: 36px;
+}
+
+/* o JS repete os grupos até cobrir a tela; duas metades iguais = volta sem emenda */
+.faixa__trilho {
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(2.2rem, 6vw, 5rem);
     letter-spacing: 0.06em;
     line-height: 1;
     white-space: nowrap;
-    animation: faixa 38s linear infinite;
+    animation: faixa var(--faixa-t, 38s) linear infinite;
 }
 
 .faixa__trilho span {
@@ -636,20 +647,28 @@ section {
     top: calc(var(--topo-h) + 24px);
     border-radius: 6px;
     overflow: hidden;
-    aspect-ratio: 4 / 5;
+    width: 100%;
+    aspect-ratio: 720 / 980; /* proporção da própria foto: nada é cortado em cima */
     background: var(--bg-3);
+}
+
+.sobre__foto {
+    max-height: calc(100svh - var(--topo-h) - 48px);
 }
 
 .cred__foto {
     position: relative;
     top: 0;
+    aspect-ratio: 1080 / 1280;
 }
 
 .sobre__foto img,
 .cred__foto img {
     width: 100%;
-    height: 118%;
+    height: 100%;
     object-fit: cover;
+    object-position: 50% 0;
+    transform-origin: 50% 0;
     will-change: transform;
 }
 
@@ -744,6 +763,59 @@ section {
     border-radius: 50%;
     background: var(--gold);
     box-shadow: 0 0 0 5px rgba(220, 198, 90, 0.18);
+    animation: brilho 3s ease-in-out infinite;
+    animation-delay: var(--atraso, 0s);
+}
+
+.linha-tempo li::after {
+    content: '';
+    position: absolute;
+    left: -39px;
+    top: 10px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-2);
+    opacity: 0;
+    animation: onda-luz 3s ease-out infinite;
+    animation-delay: var(--atraso, 0s);
+}
+
+.linha-tempo li:nth-child(2) {
+    --atraso: 0.6s;
+}
+
+.linha-tempo li:nth-child(3) {
+    --atraso: 1.2s;
+}
+
+@keyframes brilho {
+    0%,
+    60%,
+    100% {
+        background: var(--gold);
+        box-shadow: 0 0 0 5px rgba(220, 198, 90, 0.18);
+    }
+    22% {
+        background: #fff6c4;
+        box-shadow: 0 0 0 5px rgba(220, 198, 90, 0.3), 0 0 14px 4px rgba(242, 220, 107, 0.85), 0 0 34px 10px rgba(242, 220, 107, 0.4);
+    }
+}
+
+@keyframes onda-luz {
+    0%,
+    14% {
+        transform: scale(1);
+        opacity: 0;
+    }
+    24% {
+        opacity: 0.8;
+    }
+    70%,
+    100% {
+        transform: scale(5);
+        opacity: 0;
+    }
 }
 
 .linha-tempo li span {
@@ -767,6 +839,7 @@ section {
         position: relative;
         top: 0;
         max-width: 420px;
+        max-height: none;
     }
 
     .cred__foto {
@@ -875,11 +948,18 @@ section {
     filter: invert(1);
     mix-blend-mode: screen;
     opacity: 0.9;
-    transition: transform 0.7s var(--ease);
 }
 
-.cartao:hover .cartao__icone {
-    transform: rotate(-6deg) scale(1.08);
+/* A transição só entra depois da animação de chegada (classe posta pelo JS).
+   Antes, as duas brigavam e o ícone ficava preso 40px abaixo, sobre o título. */
+@media (hover: hover) {
+    .cartao.chegou .cartao__icone {
+        transition: transform 0.7s var(--ease);
+    }
+
+    .cartao.chegou:hover .cartao__icone {
+        transform: rotate(-6deg) scale(1.08);
+    }
 }
 
 .link-seta {
@@ -916,11 +996,12 @@ section {
     .cartao {
         position: sticky;
         top: calc(var(--topo-h) + 24px + var(--i, 0) * 26px);
-        margin-bottom: 40vh;
     }
 
-    .cartao:last-child {
-        margin-bottom: 0;
+    /* Distância por cima, não por baixo: a margem de baixo soltava os cartões
+       antes da hora e o último nunca chegava a encostar na pilha. */
+    .cartao + .cartao {
+        margin-top: 40vh;
     }
 }
 
@@ -1049,44 +1130,181 @@ section {
     padding: 0 var(--pad);
 }
 
+/* Sem JS (ou com menos movimento): rolagem lateral comum.
+   Com JS, a classe .solta liga o arraste e o movimento contínuo. */
 .avaliacoes {
+    overflow-x: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.avaliacoes.solta {
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.avaliacoes.arrastando {
+    cursor: grabbing;
 }
 
 .avaliacoes__trilho {
     display: flex;
-    gap: 24px;
     width: max-content;
-    animation: avaliacoes 60s linear infinite;
+    padding: 6px 0;
 }
 
-.avaliacoes:hover .avaliacoes__trilho {
-    animation-play-state: paused;
+.avaliacoes.solta .avaliacoes__trilho {
+    will-change: transform;
 }
 
-.avaliacoes__trilho figure {
-    width: clamp(330px, 74vw, 860px);
-    aspect-ratio: 4.1 / 1;
-    overflow: hidden;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: #1f1f1f;
+.aval {
+    --cor: var(--gold);
+    position: relative;
+    display: flex;
+    flex-direction: column;
     flex: none;
+    width: clamp(280px, 80vw, 410px);
+    margin-right: 22px;
+    padding: 30px 30px 26px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(150deg, #1d1d1d, #121212);
+    overflow: hidden;
+    transition: border-color 0.4s;
 }
 
-.avaliacoes__trilho img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.32);
+.aval--doctoralia {
+    --cor: #45b3d6;
 }
 
-@keyframes avaliacoes {
-    to {
-        transform: translateX(calc(-50% - 12px));
-    }
+.aval::before {
+    content: '“';
+    position: absolute;
+    right: 20px;
+    top: 4px;
+    font-family: Georgia, serif;
+    font-size: 7.5rem;
+    line-height: 1;
+    color: var(--cor);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.aval::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cor), transparent 70%);
+}
+
+.aval__estrelas {
+    color: var(--gold);
+    letter-spacing: 0.22em;
+    font-size: 1rem;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.aval__texto {
+    flex: 1;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #e4e0d5;
+}
+
+.aval__autor {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    line-height: 1.25;
+}
+
+.aval__inicial {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--cor);
+    color: var(--cor);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.aval__autor strong {
+    display: block;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+}
+
+.aval__autor small {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.avaliacoes__pe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px 40px;
+    max-width: 1440px;
+    margin: 34px auto 0;
+    padding: 0 var(--pad);
+}
+
+.avaliacoes__setas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seta {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.seta:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #000;
+}
+
+.avaliacoes__dica {
+    margin-left: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.avaliacoes__fontes {
+    max-width: 56ch;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.avaliacoes__fontes a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--gold);
+    transition: color 0.3s;
+}
+
+.avaliacoes__fontes a:hover {
+    color: var(--gold);
 }
 
 /* ---------- ALIANÇA ---------- */
@@ -1253,9 +1471,55 @@ section {
 
 /* ---------- CONTATO / RODAPÉ ---------- */
 .contato {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     text-align: center;
     padding: clamp(80px, 12vw, 160px) var(--pad);
     background: radial-gradient(ellipse at 50% 100%, rgba(220, 198, 90, 0.12), transparent 60%), var(--bg-2);
+}
+
+.contato__ondas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.contato__fala {
+    position: relative;
+}
+
+.contato__fala .sp-w {
+    overflow: visible;
+}
+
+.contato__fala .interroga {
+    color: var(--gold);
+    transform-origin: 50% 90%;
+}
+
+.contato__digitando {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-content: center;
+    grid-auto-flow: column;
+    gap: 14px;
+}
+
+.js .contato__digitando {
+    display: grid;
+}
+
+.contato__digitando i {
+    width: clamp(12px, 1.6vw, 20px);
+    height: clamp(12px, 1.6vw, 20px);
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
 }
 
 .contato__logo {
@@ -1345,11 +1609,13 @@ section {
     transform: translateY(40px);
 }
 
-.js [data-split] {
+.js [data-split],
+.js [data-conversa] {
     visibility: hidden;
 }
 
-.js [data-split].pronto {
+.js [data-split].pronto,
+.js [data-conversa].pronto {
     visibility: visible;
 }
 
@@ -1365,17 +1631,15 @@ section {
         transform: none;
     }
 
-    .js [data-split] {
+    .js [data-split],
+    .js [data-conversa] {
         visibility: visible;
     }
 
     .faixa__trilho,
-    .avaliacoes__trilho,
+    .linha-tempo li::before,
+    .linha-tempo li::after,
     .hero__rolar i {
         animation: none;
-    }
-
-    .avaliacoes {
-        overflow-x: auto;
     }
 }
