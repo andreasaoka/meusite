@@ -1015,6 +1015,7 @@ section {
 .cartao__icone {
     width: 100%;
     height: auto;
+    aspect-ratio: 1; /* reserva o espaço antes de a imagem carregar, senão as posições da rolagem se deslocam */
     filter: invert(1);
     mix-blend-mode: screen;
     opacity: 0.9;
@@ -1037,11 +1038,17 @@ section {
 
 /* A transição só entra depois da animação de chegada (classe posta pelo JS).
    Antes, as duas brigavam e o ícone ficava preso 40px abaixo, sobre o título. */
-@media (hover: hover) {
-    .cartao.chegou .cartao__icone {
-        transition: transform 0.7s var(--ease);
-    }
+.cartao.chegou .cartao__icone {
+    transition: transform 0.7s var(--ease);
+}
 
+/* Celular (sem mouse): o JS põe .inclina quando o símbolo passa pelo meio da tela.
+   O ângulo é um pouco maior que no computador porque o símbolo é menor. */
+.cartao.chegou.inclina .cartao__icone {
+    transform: translateY(-7px) rotate(-8deg) scale(1.08);
+}
+
+@media (hover: hover) {
     .cartao.chegou:hover .cartao__icone {
         transform: rotate(-6deg) scale(1.08);
     }

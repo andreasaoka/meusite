@@ -441,6 +441,15 @@
             scrollTrigger: { trigger: c, start: 'top 82%', once: true }
         });
     });
+    // Sem mouse, a inclinação do símbolo acontece na rolagem: entra ao chegar ao meio da tela, volta ao sair
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+        cartoes.forEach(function (c) {
+            ScrollTrigger.create({
+                trigger: c.querySelector('.cartao__icone'), start: 'center 62%', end: 'center 22%',
+                toggleClass: { targets: c, className: 'inclina' }
+            });
+        });
+    }
     ScrollTrigger.matchMedia({
         '(min-width: 961px)': function () {
             cartoes.forEach(function (c, i) {
