@@ -468,6 +468,23 @@ section {
     will-change: transform;
 }
 
+/* Celular em pé: cobrir a altura toda ampliava o vídeo até cortar o "A".
+   Aqui a largura é calculada para o símbolo (20% do vídeo, centro em 48,7%) ocupar
+   cerca de 80% da tela; em cima e embaixo o vídeo se dissolve no preto. */
+@media (max-aspect-ratio: 3/5) {
+    .hero__video {
+        inset: auto;
+        top: 50%;
+        left: calc(50% - 182vw);
+        width: 374vw;
+        max-width: none;
+        height: 158vw;
+        margin-top: -79vw;
+        -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent);
+        mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent);
+    }
+}
+
 .hero__veu {
     position: absolute;
     inset: 0;
