@@ -212,11 +212,56 @@ section {
     transform: translateY(-100%);
 }
 
-.topo__marca img {
+.topo__marca .topo__a {
     height: 44px;
     width: auto;
     filter: invert(1);
     mix-blend-mode: screen;
+}
+
+/* Escrita "AA nutrition alliance": o "A" grande já aparece no vídeo, aqui entra o nome.
+   O arquivo tem margem vazia: o cover corta em cima e embaixo e a margem negativa
+   alinha a escrita à borda do conteúdo. */
+.topo__marca {
+    flex: none;
+}
+
+.topo__marca .topo__a {
+    display: none;
+}
+
+.topo__marca .topo__escrita {
+    width: clamp(190px, 17vw, 236px);
+    max-width: none;
+    aspect-ratio: 500 / 92;
+    margin-left: -15px;
+    object-fit: cover;
+}
+
+/* Telas médias: os ícones sociais (repetidos no rodapé) dão lugar à escrita */
+@media (max-width: 1160px) {
+    .topo__acoes .icone {
+        display: none;
+    }
+}
+
+/* Celular: ocupa o espaço livre ao lado do botão */
+@media (max-width: 520px) {
+    .topo__marca .topo__escrita {
+        width: min(190px, calc(100vw - 252px));
+        margin-left: -9px;
+    }
+}
+
+/* Telas muito estreitas: a escrita ficaria ilegível, volta o "A" */
+@media (max-width: 374px) {
+    .topo__marca .topo__a {
+        display: block;
+    }
+
+    .topo__marca .topo__escrita {
+        display: none;
+    }
 }
 
 .topo__nav {
@@ -381,6 +426,14 @@ section {
 }
 
 @media (max-width: 520px) {
+    .topo {
+        gap: 12px;
+    }
+
+    .topo__acoes {
+        gap: 8px;
+    }
+
     .topo__cta {
         padding: 8px 14px;
         font-size: 0.82rem;
