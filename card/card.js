@@ -91,7 +91,7 @@ const scene = new THREE.Scene();
 const pm = new THREE.PMREMGenerator(renderer);
 scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture;
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-const luzPrincipal = new THREE.DirectionalLight(0xffffff, 1.4); luzPrincipal.position.set(-3, 4, 5); scene.add(luzPrincipal);
+const luzPrincipal = new THREE.DirectionalLight(0xffffff, 0.7); luzPrincipal.position.set(-3, 4, 5); scene.add(luzPrincipal);
 const luzFundo = new THREE.DirectionalLight(0xffeebb, 0.5); luzFundo.position.set(4, -2, -4); scene.add(luzFundo);
 
 // A placa: retângulo arredondado com bisel
@@ -105,7 +105,7 @@ const forma = new THREE.Shape(); {
 const geo = new THREE.ExtrudeGeometry(forma, { depth: ESPESSURA, bevelEnabled: true, bevelThickness: BISEL, bevelSize: BISEL, bevelSegments: 6, curveSegments: 24 });
 geo.center();
 const grossura = ESPESSURA + 2 * BISEL;
-const vidro = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: 0.3, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.18, envMapIntensity: 1.1, sheen: 0.2, iridescence: 0.3, iridescenceIOR: 1.3, iridescenceThicknessRange: [200, 450], sheenColor: new THREE.Color(0x8f7f3a) });
+const vidro = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: 0.42, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.32, envMapIntensity: 0.8, sheen: 0.2, iridescence: 0.3, iridescenceIOR: 1.3, iridescenceThicknessRange: [200, 450], sheenColor: new THREE.Color(0x8f7f3a) });
 const cartao = new THREE.Group(); const placa = new THREE.Mesh(geo, vidro); cartao.add(placa); scene.add(cartao);
 
 function plano(tela, lado) {
