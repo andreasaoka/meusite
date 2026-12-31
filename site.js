@@ -396,7 +396,7 @@
         var rLuz = retrato.querySelector('.retrato__luz');
         var rMoldura = retrato.querySelector('.retrato__moldura');
         gsap.set(rAndre, { autoAlpha: 0 });
-        gsap.timeline({ scrollTrigger: { trigger: retrato, start: 'top 72%', once: true } })
+        var rCena = gsap.timeline({ paused: true })
             .fromTo(rFundo, { clipPath: 'inset(100% 0% 0% 0% round 8px)' },
                 { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.3, ease: 'power4.inOut' })
             .to(rAndre, { autoAlpha: 1, duration: 0.25, ease: 'none' })
@@ -404,6 +404,12 @@
             .fromTo(rLuz, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, '<0.2')
             .fromTo(rMoldura, { clipPath: 'inset(0% 0% 100% 100%)' },
                 { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' }, '<0.1');
+        // descendo, a foto aparece; subindo, ela se recolhe (mais rápido, para sumir ainda à vista)
+        var rEntra = function () { rCena.timeScale(1).play(); };
+        var rSai = function () { rCena.timeScale(2.4).reverse(); };
+        ['top 72%', 'top 45%'].forEach(function (ponto) {
+            ScrollTrigger.create({ trigger: '.sobre__grade', start: ponto, end: 'max', onEnter: rEntra, onLeaveBack: rSai });
+        });
         // profundidade: na rolagem ele se aproxima um pouco e o consultório fica parado
         gsap.fromTo(rAndre, { scale: 1 }, {
             scale: 1.045, ease: 'none',
