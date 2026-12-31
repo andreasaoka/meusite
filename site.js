@@ -388,6 +388,29 @@
         });
     });
 
+    /* ======== Retrato: a foto entra inteira, a moldura desce e o André sai dela ======== */
+    var retrato = document.querySelector('[data-retrato]');
+    if (retrato) {
+        var rFundo = retrato.querySelector('.retrato__fundo');
+        var rAndre = retrato.querySelector('.retrato__andre');
+        var rLuz = retrato.querySelector('.retrato__luz');
+        var rMoldura = retrato.querySelector('.retrato__moldura');
+        gsap.set(rAndre, { autoAlpha: 0 });
+        gsap.timeline({ scrollTrigger: { trigger: retrato, start: 'top 72%', once: true } })
+            .fromTo(rFundo, { clipPath: 'inset(100% 0% 0% 0% round 8px)' },
+                { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.3, ease: 'power4.inOut' })
+            .to(rAndre, { autoAlpha: 1, duration: 0.25, ease: 'none' })
+            .to(rFundo, { clipPath: 'inset(18.6% 0% 0% 0% round 8px)', duration: 1.2, ease: 'power3.inOut' })
+            .fromTo(rLuz, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, '<0.2')
+            .fromTo(rMoldura, { clipPath: 'inset(0% 0% 100% 100%)' },
+                { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' }, '<0.1');
+        // profundidade: na rolagem ele se aproxima um pouco e o consultório fica parado
+        gsap.fromTo(rAndre, { scale: 1 }, {
+            scale: 1.045, ease: 'none',
+            scrollTrigger: { trigger: '.sobre__grade', start: 'top 30%', end: 'bottom top', scrub: true }
+        });
+    }
+
     /* ======== Parágrafos que "acendem" palavra por palavra ======== */
     var scrub = document.querySelector('.scrub');
     if (scrub) {

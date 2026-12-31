@@ -711,7 +711,63 @@ section {
     align-items: start;
 }
 
-.sobre__foto,
+/* Retrato em duas camadas: o consultório fica na moldura e o André sai dela por cima.
+   As duas imagens têm o mesmo enquadramento; --corte é onde a moldura começa. */
+.retrato {
+    --corte: 18.6%;
+    position: sticky;
+    top: calc(var(--topo-h) + 24px);
+    width: min(100%, calc((100svh - var(--topo-h) - 72px) * 0.797));
+    aspect-ratio: 1284 / 1610;
+    margin: 0 auto;
+    isolation: isolate;
+}
+
+.retrato img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.retrato__fundo {
+    clip-path: inset(var(--corte) 0% 0% 0% round 8px);
+}
+
+/* deixa a cabeça livre em cima e acompanha os cantos da moldura embaixo */
+.retrato__corte {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(-20% 0% 0% 0% round 0 0 8px 8px);
+}
+
+.retrato__andre {
+    transform-origin: 50% 100%;
+    will-change: transform;
+}
+
+/* luz quente atrás da cabeça: separa o cabelo preto do fundo preto */
+.retrato__luz {
+    position: absolute;
+    z-index: -1;
+    left: -12%;
+    right: -12%;
+    top: -16%;
+    height: 72%;
+    background: radial-gradient(closest-side, rgba(214, 132, 92, 0.62), rgba(196, 118, 80, 0.26) 52%, rgba(196, 118, 80, 0) 100%);
+    pointer-events: none;
+}
+
+.retrato__moldura {
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--corte) + 14px) -14px -14px 14px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    opacity: 0.75;
+}
+
 .cred__foto {
     position: sticky;
     top: calc(var(--topo-h) + 24px);
@@ -722,17 +778,12 @@ section {
     background: var(--bg-3);
 }
 
-.sobre__foto {
-    max-height: calc(100svh - var(--topo-h) - 48px);
-}
-
 .cred__foto {
     position: relative;
     top: 0;
     aspect-ratio: 1080 / 1280;
 }
 
-.sobre__foto img,
 .cred__foto img {
     width: 100%;
     height: 100%;
@@ -905,11 +956,17 @@ section {
         grid-template-columns: 1fr;
     }
 
-    .sobre__foto {
+    .retrato {
         position: relative;
         top: 0;
+        width: calc(100% - 14px);
         max-width: 420px;
-        max-height: none;
+        margin: 0 0 14px;
+    }
+
+    .retrato__luz {
+        left: -6%;
+        right: -6%;
     }
 
     .cred__foto {

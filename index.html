@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=7">
+    <link rel="stylesheet" href="site.css?v=8">
 </head>
 
 <body>
@@ -76,8 +76,11 @@
         <!-- ============ SOBRE ============ -->
         <section class="sobre" id="sobre">
             <div class="sobre__grade">
-                <figure class="sobre__foto" data-imagem>
-                    <img src="img/sobre.jpg" alt="André Asaoka" loading="lazy">
+                <figure class="retrato" data-retrato>
+                    <span class="retrato__luz" aria-hidden="true"></span>
+                    <span class="retrato__moldura" aria-hidden="true"></span>
+                    <img class="retrato__fundo" src="img/sobre-fundo.webp" width="1284" height="1610" alt="André Asaoka sorrindo no consultório, de braços cruzados e camisa polo preta">
+                    <span class="retrato__corte"><img class="retrato__andre" src="img/sobre-andre.webp" width="1284" height="1610" alt=""></span>
                 </figure>
                 <div class="sobre__texto">
                     <p class="eyebrow" data-reveal>01 — Sobre mim</p>
@@ -355,7 +358,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script src="site.js?v=7"></script>
+    <script src="site.js?v=8"></script>
 </body>
 
 </html>
