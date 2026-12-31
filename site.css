@@ -790,9 +790,27 @@ section {
     position: absolute;
     z-index: -1;
     inset: calc(var(--corte) + 14px) -14px -14px 14px;
-    border: 1px solid var(--gold);
+    border: 1px solid rgba(220, 198, 90, 0.6);
     border-radius: 8px;
-    opacity: 0.75;
+}
+
+/* reflexo que percorre a linha dourada; o ângulo (--brilho) vem do site.js */
+.retrato__brilho {
+    position: absolute;
+    inset: -1.5px;
+    filter: drop-shadow(0 0 5px rgba(242, 208, 110, 0.55));
+}
+
+.retrato__brilho::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: 9px;
+    background: repeating-conic-gradient(from var(--brilho, 80deg), transparent 0%, rgba(220, 198, 90, 0.55) 5%, #fff3c4 11%, #a9e2f5 14%, rgba(38, 148, 184, 0.7) 17%, transparent 23%, transparent 50%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .cred__foto {

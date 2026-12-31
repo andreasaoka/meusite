@@ -403,12 +403,31 @@
             .to(rFundo, { clipPath: 'inset(18.6% 0% 0% 0% round 8px)', duration: 1.2, ease: 'power3.inOut' })
             .fromTo(rLuz, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, '<0.2')
             .fromTo(rMoldura, { clipPath: 'inset(0% 0% 100% 100%)' },
-                { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' }, '<0.1');
+                { clipPath: 'inset(-4% -4% -4% -4%)', duration: 1.2, ease: 'power3.inOut' }, '<0.1');
         // descendo, a foto aparece; subindo, ela se recolhe (mais rápido, para sumir ainda à vista)
         var rEntra = function () { rCena.timeScale(1).play(); };
         var rSai = function () { rCena.timeScale(2.4).reverse(); };
         ['top 72%', 'top 45%'].forEach(function (ponto) {
             ScrollTrigger.create({ trigger: '.sobre__grade', start: ponto, end: 'max', onEnter: rEntra, onLeaveBack: rSai });
+        });
+        // reflexo na linha dourada: anda com a rolagem, devagar com o tempo e com o movimento do celular.
+        // Mesmo jeito do site da Dra. Isabelly: só escuta o sensor, nunca abre aviso de permissão.
+        var rBrilho = retrato.querySelector('.retrato__brilho');
+        var bInclina = 0, bAtual = null, bVisivel = false;
+        ScrollTrigger.create({
+            trigger: retrato, start: 'top bottom', end: 'bottom top',
+            onToggle: function (s) { bVisivel = s.isActive; }
+        });
+        window.addEventListener('deviceorientation', function (ev) {
+            if (ev.gamma === null || ev.beta === null) return;
+            bInclina = (ev.gamma + ev.beta * 0.6) * 4; // para os lados e para frente; 45 graus = meia volta
+        }, { passive: true });
+        gsap.ticker.add(function (tempo) {
+            if (!bVisivel) return;
+            var alvo = tempo * 20 + window.scrollY * 0.22 + bInclina; // uma volta sozinha a cada 18 s
+            // salto grande (sensor virando de 90 para -90, ou menu levando longe): vai direto, sem rodopiar
+            bAtual = bAtual === null || Math.abs(alvo - bAtual) > 300 ? alvo : bAtual + (alvo - bAtual) * 0.08;
+            rBrilho.style.setProperty('--brilho', (bAtual % 360).toFixed(1) + 'deg');
         });
         // profundidade: na rolagem ele se aproxima um pouco e o consultório fica parado
         gsap.fromTo(rAndre, { scale: 1 }, {
